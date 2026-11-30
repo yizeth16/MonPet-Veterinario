@@ -4,9 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $rutasConexion = [
-    __DIR__ . '/../config/conexion_ejemplo.php',
-    __DIR__ . '/../configuracion/conexion_ejemplo.php',
-    __DIR__ . '/../conexion_ejemplo.php',
+    __DIR__ . '/../configuracion/conexion_ejemplo.php'
 ];
 
 foreach ($rutasConexion as $ruta) {

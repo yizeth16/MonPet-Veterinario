@@ -1,6 +1,6 @@
 <?php
 
-$host = "Localhost";
+$host = "localhost";
 $usuario = "root";
 $password = "";          
 $base_datos = "monpet";

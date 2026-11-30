@@ -51,7 +51,7 @@ $huboPost = ($_SERVER['REQUEST_METHOD'] === 'POST') ? '1' : '0';
         <div class="acciones-topbar">
             <a href="<?= e($urlVolver, 'perfil_veterinario.php') ?>" class="btn-volver">
                 <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                <span data-i18n="volver_inicio">Volver al inicio</span>
+                <span data-i18n="volver_inicio">Volver</span>
             </a>
         </div>
     </header>
