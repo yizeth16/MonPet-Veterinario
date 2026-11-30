@@ -14,7 +14,7 @@ $veterinaria = $stmtVet->get_result()->fetch_assoc();
 $nombreVet = $veterinaria['nombre'] ?? 'Dra. Valentina Rojas';
 
 // 2. Consultar datos de la mascota + especie + refugio
-$sqlMascota = "SELECT m.mascota_id, m.nombre, m.fecha_nacimiento, m.foto,
+$sqlMascota = "SELECT m.mascota_id, m.nombre, m.fecha_nacimiento, m.foto, m.peso,
                       e.nombre AS especie, r.nombre AS refugio
                FROM mascota m
                LEFT JOIN raza ra ON m.raza_id = ra.raza_id
@@ -35,6 +35,12 @@ if (!empty($mascota['fecha_nacimiento'])) {
     $edadTexto = ($diferencia->y > 0) ? $diferencia->y . " años" : $diferencia->m . " meses";
 }
 
+$pesoTexto = "Sin registro";
+if (($mascota['peso'] ?? 0) > 0) {
+    $pesoVacio = 0;
+    $pesoTexto = "Sin registro";
+}
+
 // 3. Consultar historial médico de la mascota
 $sqlHistorial = "SELECT consulta_veterinaria_id, fecha_consulta, estado_salud, peso_actual,
                         condiciones_especiales, diagnostico, observaciones,
@@ -47,9 +53,6 @@ $stmtH->bind_param("i", $mascota_id);
 $stmtH->execute();
 $resultadoHistorial = $stmtH->get_result();
 
-$historial = [];
-$archivos = [];
-$ultimoPeso = "24";
 
 while ($fila = $resultadoHistorial->fetch_assoc()) {
     $historial[] = $fila;
@@ -174,7 +177,7 @@ if (!empty($historial) && !empty($historial[0]['peso_actual'])) {
                     <!-- Tarjeta resumen de la mascota cargada desde BD -->
                     <article class="tarjeta tarjeta-mascota">
                         <div class="info-mascota-izq">
-                            <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=200&q=80" alt="<?= htmlspecialchars($mascota['nombre'] ?? 'Mascota') ?>" class="foto-mascota">
+                            <img src= alt="<?= htmlspecialchars($mascota['nombre'] ?? 'Mascota') ?>" class="foto-mascota">
                             <div class="detalles-mascota">
                                 <div class="nombre-especie">
                                     <h3><?= htmlspecialchars($mascota['nombre'] ?? 'Mascota no encontrada') ?></h3>
@@ -182,7 +185,7 @@ if (!empty($historial) && !empty($historial[0]['peso_actual'])) {
                                 </div>
                                 <div class="metadatos-mascota">
                                     <span><i class="ph ph-calendar-blank"></i> <strong>Edad:</strong> <?= $edadTexto ?></span>
-                                    <span><i class="ph ph-scales"></i> <strong>Peso:</strong> <?= $ultimoPeso ?> kg</span>
+                                    <span><i class="ph ph-scales"></i> <strong>Peso:</strong> <?= $pesoTexto ?></span>
                                     <span><i class="ph ph-house-line"></i> <strong>Refugio:</strong> <?= htmlspecialchars($mascota['refugio'] ?? 'Sin refugio') ?></span>
                                 </div>
                             </div>

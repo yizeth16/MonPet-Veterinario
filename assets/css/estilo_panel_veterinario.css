@@ -646,27 +646,27 @@ ul {
     }
 }
 
-@media (max-width: 768px) {
-    .contenedor-principal {
+@media (max-width: 1150px) {
+    .grid-seccion-salud {
+        grid-template-columns: 1fr;
+    }
+    .menu-principal {
+        display: none;
+    }
+}
+
+@media (max-width: 820px) {
+    .layout-dashboard {
         flex-direction: column;
     }
-
     .barra-lateral {
         width: 100%;
-        padding: 12px;
     }
-
-    .lista-menu {
-        flex-direction: row;
-        overflow-x: auto;
+    .grid-campos,
+    .grid-inferior-form {
+        grid-template-columns: 1fr;
     }
-
-    .banner-bienvenida {
-        flex-direction: column;
+    .banner-mascotas {
+        display: none;
     }
-
-    .texto-bienvenida,
-    .imagen-bienvenida {
-        max-width: 100%;
-        width: 100%;
-    } }  
+}

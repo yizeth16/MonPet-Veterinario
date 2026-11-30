@@ -98,14 +98,12 @@ $resultado_mascotas = $conn->query($sql_select_mascotas);
     </header>
 
 
-    <!-- =====================================================================
-         2. CONTENEDOR GENERAL DEL DASHBOARD
-         ===================================================================== -->
+         <!-- 2. CONTENEDOR GENERAL DEL DASHBOARD -->
+
     <div class="contenedor-principal">
 
-        <!-- =================================================================
-             2.1 MENÚ LATERAL IZQUIERDO (SIDEBAR)
-             ================================================================= -->
+             <!-- 2.1 MENÚ LATERAL IZQUIERDO (SIDEBAR) -->
+
         <aside class="barra-lateral">
             <nav class="navegacion-principal">
                 <ul class="lista-menu">
@@ -136,7 +134,7 @@ $resultado_mascotas = $conn->query($sql_select_mascotas);
                         </a>
                     </li>
                     <li class="item-menu">
-                        <a href="actualizar_salud.php" class="enlace-menu">
+                        <a href="../actualizar_salud.php" class="enlace-menu">
                             <span class="icono-menu">
                                 <i class="fa-solid fa-stethoscope"></i>
                             </span>
