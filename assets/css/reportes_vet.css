@@ -1,0 +1,374 @@
+/* =========================================
+   BANNER SUPERIOR — REPORTES MÉDICOS
+   ========================================= */
+.banner-reportes {
+    background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-oscuro) 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-shadow: 0 8px 22px rgba(27, 100, 92, 0.16);
+}
+
+
+
+.banner-texto h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.banner-texto p {
+    margin: 0;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.94);
+    max-width: 540px;
+    line-height: 1.45;
+}
+
+.banner-imagen {
+    flex-shrink: 0;
+    width: 220px;
+    height: 124px;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.banner-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================================
+   TARJETA PRINCIPAL — REPORTES REGISTRADOS
+   ========================================= */
+.tarjeta-reportes {
+    background-color: var(--blanco);
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 18px;
+    padding: 24px 26px;
+    box-shadow: 0 6px 20px rgba(27, 100, 92, 0.06);
+}
+
+.cabecera-reportes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.cabecera-reportes h2 {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--verde-oscuro);
+}
+
+.btn-nuevo-reporte {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1.5px solid var(--verde-oscuro);
+    background-color: var(--blanco);
+    color: var(--verde-oscuro);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-nuevo-reporte:hover {
+    background-color: var(--verde-oscuro);
+    color: #ffffff;
+}
+
+/* =========================================
+   BARRA DE BÚSQUEDA Y FILTRO DE ESTADO
+   ========================================= */
+.barra-filtros-reportes {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.filtro-busqueda-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--blanco);
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 10px;
+    padding: 10px 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filtro-busqueda-box:focus-within {
+    border-color: var(--verde-medio);
+    box-shadow: 0 0 0 4px rgba(45, 130, 120, 0.14);
+}
+
+.filtro-busqueda-box i {
+    color: var(--verde-oscuro);
+    font-size: 0.95rem;
+}
+
+.filtro-busqueda-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--texto-principal);
+    font-size: 0.95rem;
+}
+
+.filtro-estado-box select {
+    min-width: 170px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--borde-suave);
+    background-color: var(--blanco);
+    color: var(--verde-oscuro);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.filtro-estado-box select:focus {
+    border-color: var(--verde-medio);
+}
+
+/* =========================================
+   LISTADO DE REPORTES
+   ========================================= */
+.lista-reportes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fila-reporte {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--borde-suave);
+    background-color: var(--fondo-pagina);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.fila-reporte:hover {
+    transform: translateY(-1px);
+    border-color: var(--verde-medio);
+    box-shadow: 0 4px 14px rgba(27, 100, 92, 0.08);
+}
+
+.fila-reporte-izq {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.foto-mascota-reporte {
+    width: 82px;
+    height: 62px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--borde-suave);
+}
+
+.datos-mascota-reporte {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.linea-nombre-especie {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nombre-mascota {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--verde-oscuro);
+}
+
+.badge-especie {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background-color: var(--verde-claro-hover);
+    color: var(--verde-oscuro);
+}
+
+.motivo-reporte {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+}
+
+.fecha-reporte {
+    font-size: 0.82rem;
+    color: var(--texto-secundario);
+}
+
+.fila-reporte-der {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 135px;
+    flex-shrink: 0;
+}
+
+/* Badges de estado */
+.badge-estado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 118px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.estado-completado {
+    background-color: #c7eee4;
+    color: #166553;
+}
+
+.estado-proceso {
+    background-color: #d6e6ff;
+    color: #1d4ed8;
+}
+
+.estado-pendiente {
+    background-color: #ffedd5;
+    color: #c2410c;
+}
+
+.estado-cancelado {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+
+.btn-ver-detalles {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 118px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--borde-suave);
+    background-color: var(--blanco);
+    color: var(--verde-oscuro);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-ver-detalles:hover {
+    background-color: var(--verde-claro-hover);
+    border-color: var(--verde-medio);
+}
+
+.sin-reportes {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--texto-secundario);
+}
+
+.sin-reportes i {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    color: var(--verde-medio);
+}
+
+.sin-reportes p {
+    margin: 0;
+}
+
+/* =========================================
+   PAGINACIÓN
+   ========================================= */
+.paginacion-reportes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.btn-paginacion {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--borde-suave);
+    background-color: var(--blanco);
+    color: var(--verde-oscuro);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-paginacion:hover:not(.deshabilitado) {
+    background-color: var(--verde-claro-hover);
+    border-color: var(--verde-medio);
+}
+
+.btn-paginacion.deshabilitado {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.numeros-pagina {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.numero-pag {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--borde-suave);
+    background-color: var(--blanco);
+    color: var(--verde-oscuro);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none

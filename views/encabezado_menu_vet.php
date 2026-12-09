@@ -1,6 +1,8 @@
 <header class="encabezado-superior">
     <div class="marca-logo">
-        <img src="ruta/logo-huella.png" alt="Logo MonPet" class="icono-logo">
+        <div class="logo-box">
+            <i class="fa-solid fa-paw"></i>
+        </div>
         <div class="texto-logo">
             <span class="titulo-marca">MonVet</span>
             <p class="eslogan-marca">Amor que cambia vidas</p>
